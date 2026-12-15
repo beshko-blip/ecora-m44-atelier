@@ -707,7 +707,7 @@ async function share() {
 }
 
 function cta() {
-  const payload = { config_id: encodeId(D, S), config_text: configText(), config_url: configUrl() };
+  const payload = { config_id: encodeId(D, S), config_text: configText({ includePrice: false }), config_url: configUrl() };
   track('lead_form_open', { config_id: payload.config_id });
   if (inFrame) post('open-lead', payload);
   else openResult('standalone');
