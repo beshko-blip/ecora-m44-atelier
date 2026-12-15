@@ -227,7 +227,7 @@ function describe() {
   };
 }
 
-function configText() {
+function configText({ includePrice = true } = {}) {
   const d = describe(), id = encodeId(D, S);
   const sw = s => `№ ${String(s.n).padStart(2, '0')} (${[s.np, s.name !== s.np ? s.name : null, s.hex].filter(Boolean).join(', ')})`;
   return [
@@ -235,7 +235,7 @@ function configText() {
     `${C.card.collection}: ${d.coll}`,
     `${C.card.main}: ${sw(d.m)}`, `${C.card.contrast}: ${sw(d.c)}`,
     `${C.card.frame}: ${d.frame}`, `${C.card.rope}: ${d.rope}`,
-    `${C.lead.price}: ${D.site.price.custom.toLocaleString('ru-RU').replace(/ /g, ' ')} ₽`,
+    ...(includePrice ? [`${C.lead.price}: ${D.site.price.custom.toLocaleString('ru-RU').replace(/ /g, ' ')} ₽`] : []),
     `${C.lead.link}: ${configUrl()}`,
   ].join('\n');
 }
@@ -743,7 +743,7 @@ async function openResult(mode) {
     el('p', { class: 'contacts-title', text: C.result.contactTitle }),
     el('a', { class: 'btn', href: D.site.contacts.telegramUrl, target: '_blank', rel: 'noopener' }, C.result.telegram),
     el('a', { class: 'btn', href: D.site.contacts.phoneHref }, C.result.call),
-    el('button', { class: 'btn ghost', type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(configText()); toast(C.result.textCopied); } catch { prompt('', configText()); } } }, C.result.copyText)) : null;
+    el('button', { class: 'btn ghost', type: 'button', onclick: async () => { const text = configText({ includePrice: false }); try { await navigator.clipboard.writeText(text); toast(C.result.textCopied); } catch { prompt('', text); } } }, C.result.copyText)) : null;
   box.replaceChildren(el('div', { class: 'result-inner' },
     el('button', { class: 'close', type: 'button', 'aria-label': C.actions.close, onclick: close, text: '×' }),
     el('h2', { id: 'result-title', text: mode === 'submitted' ? C.result.submittedTitle : C.result.title }),
